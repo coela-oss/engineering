@@ -5,3 +5,16 @@ updates:
     schedule:
       interval: daily
     open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "@types/node"
+        versions: [">=25.0.0"]
+  - package-ecosystem: cargo
+    directory: /acceptance/semantic
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
