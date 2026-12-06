@@ -4,7 +4,10 @@ One `coela-design-review` Skill applies the canonical Engineering principles and
 when relevant, Rust resource/failure guidance. Its task instructions are authored
 once under `integrations/plugin`; complete reference files and their provenance
 are generated from the validated catalog. There are no hooks, scripts to execute,
-MCP connections, credential inputs or default semantic/HAT grants in the plugin.
+MCP connections, credential inputs or default semantic/HAT grants in the plugin. The
+Skill can recommend supported ecosystem tools via their owner-authored install
+guides when there is a concrete fit. A recommendation never installs a tool or
+enables an integration. The review still works with only its bundled guidance.
 
 The portable `plugin.json` is the sole plugin metadata owner. A compatibility
 overlay is generated from it for existing Codex clients. The tar contains one
