@@ -77,7 +77,7 @@ identity across updates; match object IDs when constructing the next selection.
 | `site/guidance.json` | Already generated content selection, source, license and excerpt | Page layout and placement; do not author the generated file |
 | `site/work.{ja,en}.json` | Work ID, title, summary and narrative sections | Route, image/alt, category display and stack presentation |
 | `site/case-stories.json` | Purpose, contribution, result, decisions, evidence and explanatory flow | Case-specific editorial structure; explanatory flow is not executable procedure |
-| `site/content.json` | Selected titles, summaries and article content | Site origin, locales, routing, navigation, page kinds and site composition |
+| `site/documents/{ja,en}/**/*.md` and `site/site.json` | Selected titles, summaries and article content from Markdown/MDC | Site origin, locales, explicit publication order, navigation, page kinds and site composition |
 | `site/experience.json` | References to presented works/knowledge | Visitor journeys, CTA wording, preview layout and visual rows |
 
 Work `summary`, case `purpose/result` and a page `summary` may discuss the same
