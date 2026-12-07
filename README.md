@@ -22,7 +22,10 @@ or [日本語の規約](content/ja/rust-resource-safety.md).
 Engineering as one knowledge/workflow offering, initially distributed as Skills
 in a plugin, with separately accepted sem-lang and HAT projections. Public
 guidance reading does not require semantic adoption or a HAT execution grant.
-The plugin and these later projections are planned, not released by this design.
+The [released plugin v0.1.0](https://github.com/coela-oss/engineering/releases/tag/plugin/v0.1.0)
+contains one design-review Skill. See the [delivery guide](docs/plugin-delivery.md)
+for verification and installation in Codex. The GitHub release is not a Plugins
+Directory listing or a release of the separate sem-lang and HAT projections.
 
 [Candidate source schema and Portfolio mapping](docs/knowledge-source-schema.md)
 adds a small JSON authoring envelope with immutable content references. Its
@@ -52,8 +55,8 @@ TypeScript reader, immutable content source links, exact snapshot selections and
 owner-generated website/MCP excerpt projections. `node scripts/project-guidance.mts
 website` prints the website projection; use `mcp` for the shared gateway TOML.
 This source tooling is private-to-registry (`private: true`), not a new npm package.
-The catalog version (0.2.4) is separate from tooling (0.1.3) and the HAT declaration
-(0.1.0); none is an installable signed HAT package.
+The [catalog](datasets/catalog.json) and [source tooling](package.json) are
+versioned separately. Neither is an installable signed HAT package.
 
 For candidate knowledge-unit source acceptance, explicitly provide an accepted
 Portfolio checkout: `ENGINEERING_PORTFOLIO_SOURCE=/absolute/path/to/portfolio pnpm
