@@ -22,10 +22,8 @@ export function emitRoleSkills(prefix: string, get: Read, emit: Emit) {
     const target = `${prefix}/skills/${role}`
     if (role !== legacy) emit(`${target}/SKILL.md`, get(`${dir}/skills/${role}/SKILL.md`))
     for (const topic of topics) {
-      for (const lang of ['en', 'ja']) {
-        const path = `${lang}/${topic}.md`
-        emit(`${target}/references/${path}`, get(`${dir}/knowledge/${path}`))
-      }
+      const path = `en/${topic}.md`
+      emit(`${target}/references/${path}`, get(`${dir}/knowledge/${path}`))
     }
     if (role === 'coela-implementation-engineer') {
       for (const path of ['technology-index.json', 'technology-selection.md']) {

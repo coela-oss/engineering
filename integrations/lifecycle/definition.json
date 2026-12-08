@@ -13,11 +13,11 @@
         },
         {
           "path": "src/plugin.mts",
-          "sha256": "dfea3646398977e745ac31cc5c8bd024c9dd445456d15cbe1b4b0a97ab3a6406"
+          "sha256": "96e518bf3d1c3ded5ea428ed65e5ae267216daa9be0aae74945f665914b0105b"
         },
         {
           "path": "src/plugin-roles.mts",
-          "sha256": "4d9e60877de40f102ed4327b5e67c4679f46ea209b7a01d7ccdf5306476f19dd"
+          "sha256": "d988327780d0e72c1f375378ae762a9e35fd0b0a1e6184d4b85d4f75dbf971ac"
         },
         {
           "path": "integrations/plugin/role-knowledge.json",

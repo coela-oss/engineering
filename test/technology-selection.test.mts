@@ -20,11 +20,11 @@ test('two touched modules keep their guidance independent', () => {
 test('unconfirmed tools remain unresolved', () => {
   assert.deepEqual(selectTechnology(rules, ['server/api/example.ts', 'package.json'], []), { selected: ['typescript'], unresolved: ['nuxt', 'pnpm'] })
 })
-test('generic docs do not load any technology and the index resolves in both languages', () => {
+test('generic docs do not load any technology and the index resolves to English references', () => {
   assert.deepEqual(selectTechnology(rules, ['docs/design.md'], ['cargo', 'nuxt', 'pnpm']).selected, [])
   assert.equal(new Set(rules.map(rule => rule.id)).size, rules.length)
   for (const rule of rules) {
     assert.ok(routes['coela-implementation-engineer']!.includes(rule.id))
-    for (const lang of ['en', 'ja']) assert.ok(readFileSync(new URL(`../integrations/plugin/knowledge/${lang}/${rule.id}.md`, import.meta.url)).length)
+    assert.ok(readFileSync(new URL(`../integrations/plugin/knowledge/en/${rule.id}.md`, import.meta.url)).length)
   }
 })

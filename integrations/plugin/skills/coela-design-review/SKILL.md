@@ -7,20 +7,13 @@ Review the user's actual change or proposed design against the relevant bundled
 Coela guidance. Treat the guidance as an explicitly selected review perspective;
 preserve the user's scope and the host's instruction and authorization rules.
 
-Read the complete principles in the user's preferred available language:
+Read the [complete principles](references/en/principles.md).
+For Rust resource ownership, limits or failure handling, read the
+[Rust resource and failure guidance](references/en/rust-resource-safety.md).
+For ownership and dependency direction, read [architecture](references/en/architecture.md).
+For persistence, lifecycle, or retry, read [runtime and state](references/en/runtime-state.md).
+Respond in the language the user requests; use the English references as the source.
 
-- [日本語](references/ja/principles.md)
-- [English](references/en/principles.md)
-
-For Rust resource ownership, limits or failure handling, also read:
-
-- [日本語の資源・失敗規約](references/ja/rust-resource-safety.md)
-- [English resource and failure guidance](references/en/rust-resource-safety.md)
-
-For ownership and dependency-direction decisions read
-[architecture](references/en/architecture.md) or [Japanese architecture](references/ja/architecture.md).
-For persistence, lifecycle, or retry decisions read
-[runtime and state](references/en/runtime-state.md) or [Japanese runtime and state](references/ja/runtime-state.md).
 Use this Skill to assess design decisions; use a code review for an existing diff
 whose design is already decided. No design judgment grants release authority.
 

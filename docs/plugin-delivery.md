@@ -4,7 +4,7 @@ The published v0.1.0 is unchanged. The next local candidate adds [role Skills](r
 
 The compatible `coela-design-review` Skill applies the canonical Engineering principles and,
 when relevant, Rust resource/failure guidance. Its task instructions are authored
-once under `integrations/plugin`; complete reference files and their provenance
+once under `integrations/plugin`; complete English reference files and their provenance
 are generated from the validated catalog. There are no hooks, scripts to execute,
 MCP connections, credential inputs or default semantic/HAT grants in the plugin. The
 Skill can recommend supported ecosystem tools via their owner-authored install
@@ -28,7 +28,7 @@ pnpm package:plugin /absolute/path/to/new-output-directory
 The target must not exist. The builder reads only exact admitted Git objects,
 reuses the content reader and knowledge-unit source resolver, and writes a
 deterministic tar, `release.json` and `SHA256SUMS`. Archive publication is separate.
-Generated references retain exact original content hashes, source URLs, license,
+Skill instructions and bundled knowledge are English only; public article translations are unchanged. Generated references retain exact original content hashes, source URLs, license,
 language and the owner source commit. No lifecycle script is run on installation.
 
 Package tests compare two independently generated archives, full guidance with

@@ -23,9 +23,11 @@ test('plugin artifact is deterministic, complete and derived from canonical guid
     assert.equal(verifyPluginTree(extracted, first).files, Object.keys(first.files).length)
     const skill = join(extracted, 'plugins/coela-engineering/skills/coela-design-review')
     const provenance = JSON.parse(readFileSync(join(skill, 'provenance.json'), 'utf8')) as { references: { selection: unknown; path: string; license: string }[] }
-    assert.equal(provenance.references.length, 4)
+    assert.equal(provenance.references.length, 2)
+    assert.ok(Object.keys(first.files).every(path => !path.includes('/references/ja/')))
     for (const selection of readSelections(source)) {
       const canonical = readGuidance(source, selection)
+      if (canonical.entry.locale !== 'en') continue
       const path = join(skill, 'references', canonical.entry.path.slice('content/'.length))
       assert.equal(readFileSync(path, 'utf8'), canonical.text)
       assert.equal(sha256(readFileSync(path)), selection.contentSha256)
@@ -36,8 +38,8 @@ test('plugin artifact is deterministic, complete and derived from canonical guid
     for (const [role, topics] of Object.entries(roles)) {
       const root = join(extracted, 'plugins/coela-engineering/skills', role)
       assert.match(readFileSync(join(root, 'SKILL.md'), 'utf8'), new RegExp(`name: ${role}\n`))
-      for (const topic of topics) for (const lang of ['en', 'ja']) {
-        const path = `${lang}/${topic}.md`
+      for (const topic of topics) {
+        const path = `en/${topic}.md`
         assert.deepEqual(readFileSync(join(root, 'references', path)), readFileSync(join(source, 'integrations/plugin/knowledge', path)))
       }
     }

@@ -43,6 +43,7 @@ export function packagePlugin(root: string, destination: string): PluginReceipt 
   for (const selection of readSelections(root)) {
     const guidance = readGuidanceFromSource(selection, (segments, limit) => read(repository, source, segments.join('/'), limit))
     if (sha256(Buffer.from(guidance.text)) !== selection.contentSha256) throw new ContentError('noncanonical_plugin_text')
+    if (guidance.entry.locale !== 'en') continue
     const target = `${skillRoot}/references/${guidance.entry.path.slice('content/'.length)}`
     emit(target, Buffer.from(guidance.text))
     provenance.push({ path: target.slice(`${skillRoot}/`.length), selection,
