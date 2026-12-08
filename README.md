@@ -18,6 +18,8 @@ or [日本語の規約](content/ja/rust-resource-safety.md).
 
 ## Plugin and later extensions
 
+[Role Skills](docs/role-skills.md) explains the source layout and candidate build for the next release. The published v0.1.0 remains the design-review-only release.
+
 [Plugin, semantic set and HAT boundaries](docs/plugin-extension.md) defines Coela
 Engineering as one knowledge/workflow offering, initially distributed as Skills
 in a plugin, with separately accepted sem-lang and HAT projections. Public

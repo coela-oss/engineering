@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "coela-engineering-delivery",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "interfaces": [
     {
       "id": "portable-plugin",
@@ -9,11 +9,19 @@
       "native_sources": [
         {
           "path": "integrations/plugin/plugin.json",
-          "sha256": "d498c44f2ed2c3c2deb0ed9ee7ab87d40c0a6b2ab50adfe408e6f7ddba298fa9"
+          "sha256": "0301a3debec1bb938477691d95ee39fbc9242986eb305b33fcd3ff8a9ba1f31a"
         },
         {
           "path": "src/plugin.mts",
-          "sha256": "3b096caee2857b32fdbf101d68389c354b0ddef7d2a3f1844dadab92488be355"
+          "sha256": "b447278f2b53d5b104ce2b2fc20b8979c1a61b7174587c33ac1dc3af67c193f3"
+        },
+        {
+          "path": "src/plugin-roles.mts",
+          "sha256": "0d837b0aa717e8e4c3a4108740ee34e1d6955255e64265b090bc7b7709eec7a4"
+        },
+        {
+          "path": "integrations/plugin/role-knowledge.json",
+          "sha256": "e8863a970b0a36e29486a9abacfcc8389ef876616a1f5bdbc86dc37a48ba3739"
         }
       ],
       "identity": [

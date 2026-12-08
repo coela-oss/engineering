@@ -71,26 +71,28 @@ try {
     const result = await request('skills/list', { cwds: [extracted], forceReload: true }) as {
       data: { skills: { name: string; path: string; enabled: boolean; pluginId: string | null }[]; errors: unknown[] }[]
     }
-    const skills = result.data.flatMap(entry => entry.skills).filter(skill =>
-      ['coela-design-review', 'coela-engineering:coela-design-review'].includes(skill.name)
-      && skill.pluginId === 'coela-engineering@coela-engineering')
-    if (skills.length !== 1 || !skills[0]!.enabled
-      || !(skills[0]!.path.startsWith(`${home}/`) || skills[0]!.path.startsWith(`${extracted}/`))) {
-      console.log(JSON.stringify({ state: 'client_discovery_diagnostic',
-        entries: result.data.map(entry => ({ errors: entry.errors.length, skills: entry.skills.length,
-          relevant: entry.skills.filter(skill => skill.name.includes('coela')).map(skill => ({ name: skill.name, enabled: skill.enabled,
-            pluginId: skill.pluginId, isolatedPath: skill.path.startsWith(`${home}/`) || skill.path.startsWith(`${extracted}/`) })) })) }))
-      throw new ContentError('client_skill_not_active')
+    const prefix = 'plugins/coela-engineering/skills/'
+    const expected = Object.keys(receipt.files).filter(path => path.startsWith(prefix) && path.endsWith('/SKILL.md'))
+    for (const relative of expected) {
+      const name = relative.slice(prefix.length).split('/')[0]!
+      const compatible = new Set([name, `coela-engineering:${name}`])
+      const active = result.data.flatMap(entry => entry.skills).filter(skill =>
+        compatible.has(skill.name) && skill.pluginId === 'coela-engineering@coela-engineering')
+      if (active.length !== 1 || !active[0]!.enabled || ![home, extracted].some(root => active[0]!.path.startsWith(`${root}/`))) {
+        throw new ContentError('client_skill_not_active')
+      }
+      const skill = active[0]!
+      const base = relative.slice(0, -'SKILL.md'.length)
+      for (const key of Object.keys(receipt.files).filter(path => path.startsWith(base))) {
+        const installed = join(dirname(skill.path), key.slice(base.length))
+        if (!readFileSync(installed).equals(readFileSync(join(extracted, key)))) {
+          throw new ContentError('client_reference_bytes_differ')
+        }
+      }
     }
-    const skill = skills[0]!, skillRoot = dirname(skill.path)
-    const original = join(extracted, 'plugins/coela-engineering/skills/coela-design-review')
-    if (!readFileSync(skill.path).equals(readFileSync(join(original, 'SKILL.md')))) throw new ContentError('client_skill_bytes_differ')
-    for (const locale of ['en', 'ja']) for (const name of ['principles', 'rust-resource-safety']) {
-      const relative = `references/${locale}/${name}.md`
-      if (!readFileSync(join(skillRoot, relative)).equals(readFileSync(join(original, relative)))) throw new ContentError('client_reference_bytes_differ')
-    }
+    if (expected.length === 0) throw new ContentError('client_skill_not_active')
     console.log(JSON.stringify({ state: 'installed_discovered_full_references_verified', clientVersion, ...verified,
-      pluginVersion: installed.version, skill: skill.name, references: 4,
+      pluginVersion: installed.version, skills: expected.length,
       modelTaskApplication: false, userProfileChanged: false, credentialsSupplied: false }))
   } finally { clearTimeout(deadline) }
 } finally {

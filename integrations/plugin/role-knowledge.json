@@ -1,0 +1,26 @@
+{
+  "coela-design-review": [
+    "architecture",
+    "runtime-state"
+  ],
+  "coela-implementation-engineer": [
+    "ci-and-migration",
+    "runtime-state",
+    "rust",
+    "typescript",
+    "nuxt",
+    "cargo",
+    "pnpm"
+  ],
+  "coela-code-review": [
+    "review-evidence",
+    "runtime-state"
+  ],
+  "coela-supply-chain-review": [
+    "supply-chain",
+    "cargo"
+  ],
+  "coela-release-readiness": [
+    "release-readiness"
+  ]
+}
