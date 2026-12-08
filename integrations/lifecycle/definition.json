@@ -325,7 +325,7 @@
             },
             {
               "path": "acceptance/semantic/Cargo.lock",
-              "sha256": "456bff66232bd9565b1824e71ad085a472b164ddb953b249a1d3fe1a327c4723"
+              "sha256": "a8fd3d26d772208b26c573ee4f2757e3e90748753318162478971c0956ef40b6"
             },
             {
               "path": "acceptance/semantic/src/lib.rs",
