@@ -1,6 +1,8 @@
 # Coela Engineering plugin delivery
 
-One `coela-design-review` Skill applies the canonical Engineering principles and,
+The published v0.1.0 is unchanged. The next local candidate adds [role Skills](role-skills.md).
+
+The compatible `coela-design-review` Skill applies the canonical Engineering principles and,
 when relevant, Rust resource/failure guidance. Its task instructions are authored
 once under `integrations/plugin`; complete reference files and their provenance
 are generated from the validated catalog. There are no hooks, scripts to execute,

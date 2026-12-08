@@ -1,0 +1,3 @@
+# Dependency and OSS review
+
+Declare repository, languages, artifact and whether generated or vendor records are excluded. Separate dependency advisories, secret scanning, license review, source provenance, and runtime posture. For locked sources compare manifest, lock and actual resolution; for Git require immutable revision, for a registry record its identity and available checksums, and verify local paths stay with their owner. Treat development/build dependencies as scoped evidence too. Verify a clean downstream consumer of the packed artifact; a permissive override or unpublished replacement cannot prove normal installation. Report absent inputs and unverifiable origin separately from findings.

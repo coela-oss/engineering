@@ -1,0 +1,3 @@
+# Implementation gates
+
+Identify the nearest owning module and existing quality gate. Reproduce the reported failure at that boundary before patching when feasible. Run the narrow check first, then the actual affected caller and documented repository gates. For costly tasks check disk and memory, keep build outputs operation-scoped, and report skipped tiers rather than weakening them. In migrations freeze identities and callers, test old/new and failure cases, switch only after parity, then remove the old path after proving no active caller remains. Keep historical snapshots separate from current requirements.

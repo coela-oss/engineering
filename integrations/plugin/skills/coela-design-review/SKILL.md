@@ -17,6 +17,13 @@ For Rust resource ownership, limits or failure handling, also read:
 - [日本語の資源・失敗規約](references/ja/rust-resource-safety.md)
 - [English resource and failure guidance](references/en/rust-resource-safety.md)
 
+For ownership and dependency-direction decisions read
+[architecture](references/en/architecture.md) or [Japanese architecture](references/ja/architecture.md).
+For persistence, lifecycle, or retry decisions read
+[runtime and state](references/en/runtime-state.md) or [Japanese runtime and state](references/ja/runtime-state.md).
+Use this Skill to assess design decisions; use a code review for an existing diff
+whose design is already decided. No design judgment grants release authority.
+
 Inspect the actual affected owners, interfaces and consumers before proposing
 integration or extraction. Tie each material finding to a concrete source,
 behavior or missing evidence and identify which guidance applies. Distinguish

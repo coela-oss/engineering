@@ -32,6 +32,18 @@ test('plugin artifact is deterministic, complete and derived from canonical guid
       assert.ok(provenance.references.some(entry => JSON.stringify(entry.selection) === JSON.stringify(selection)
         && entry.license === 'CC-BY-4.0'))
     }
+    const roles = JSON.parse(readFileSync(join(source, 'integrations/plugin/role-knowledge.json'), 'utf8')) as Record<string, string[]>
+    for (const [role, topics] of Object.entries(roles)) {
+      const root = join(extracted, 'plugins/coela-engineering/skills', role)
+      assert.match(readFileSync(join(root, 'SKILL.md'), 'utf8'), new RegExp(`name: ${role}\n`))
+      for (const topic of topics) for (const lang of ['en', 'ja']) {
+        const path = `${lang}/${topic}.md`
+        assert.deepEqual(readFileSync(join(root, 'references', path)), readFileSync(join(source, 'integrations/plugin/knowledge', path)))
+      }
+    }
+    assert.equal(Object.keys(roles).length, 5)
+    assert.deepEqual(readFileSync(join(extracted, 'plugins/coela-engineering/skills/coela-implementation-engineer/references/technology-index.json')),
+      readFileSync(join(source, 'integrations/plugin/knowledge/technology-index.json')))
     const portable = JSON.parse(readFileSync(join(extracted, 'plugins/coela-engineering/plugin.json'), 'utf8'))
     const compatibility = JSON.parse(readFileSync(join(extracted, 'plugins/coela-engineering/.codex-plugin/plugin.json'), 'utf8'))
     assert.deepEqual(compatibility, { ...portable, skills: './skills/' })

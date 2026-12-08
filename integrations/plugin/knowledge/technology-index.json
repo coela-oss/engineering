@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rust",
+    "anyChanged": [
+      ".rs",
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml"
+    ]
+  },
+  {
+    "id": "typescript",
+    "anyChanged": [
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts",
+      "tsconfig.json",
+      "tsconfig.*.json"
+    ]
+  },
+  {
+    "id": "nuxt",
+    "requires": "nuxt",
+    "anyChanged": [
+      ".vue",
+      "nuxt.config.*",
+      "app.config.*",
+      "server/**",
+      "plugins/**",
+      "middleware/**",
+      "composables/**"
+    ]
+  },
+  {
+    "id": "cargo",
+    "requires": "cargo",
+    "anyChanged": [
+      ".rs",
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml",
+      ".cargo/**"
+    ]
+  },
+  {
+    "id": "pnpm",
+    "requires": "pnpm",
+    "anyChanged": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      ".npmrc"
+    ]
+  }
+]

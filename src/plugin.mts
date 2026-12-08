@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { ContentError, readGuidanceFromSource, readSelections, sha256 } from './content.mts'
 import { parseKnowledgeJson, resolveKnowledgeUnit } from './knowledge.mts'
 import { localSnapshotReader } from './local-snapshot.mts'
+import { emitRoleSkills } from './plugin-roles.mts'
 
 interface PluginIdentity { name: string; version: string; description: string; license: string }
 export interface PluginReceipt {
@@ -50,6 +51,7 @@ export function packagePlugin(root: string, destination: string): PluginReceipt 
   const unit = resolveKnowledgeUnit(get('examples/knowledge-units/engineering-principles.json'), read)
   emit(`${skillRoot}/provenance.json`, json({ repository, source,
     knowledgeUnit: { id: unit.id, version: unit.version, sha256: unit.unitSha256 }, references: provenance }))
+  emitRoleSkills(pluginPrefix, get, emit)
   for (const path of ['LICENSE', 'LICENSES/MIT.txt', 'LICENSES/CC-BY-4.0.txt']) emit(`${pluginPrefix}/${path}`, get(path))
   emit('.agents/plugins/marketplace.json', json({ name: 'coela-engineering', interface: { displayName: 'Coela Engineering' },
     plugins: [{ name: manifest.name, source: { source: 'local', path: `./${pluginPrefix}` },
@@ -74,7 +76,7 @@ export function verifyPluginTree(root: string, expected: PluginReceipt) {
   const walk = (path: string, depth = 0) => {
     if (depth > 12) throw new ContentError('plugin_tree_limit')
     for (const entry of readdirSync(join(root, path))) {
-      if (++entries > 256) throw new ContentError('plugin_tree_limit')
+      if (++entries > 1024) throw new ContentError('plugin_tree_limit')
       const relative = path ? `${path}/${entry}` : entry, file = join(root, relative), info = lstatSync(file)
       if (info.isSymbolicLink()) throw new ContentError('linked_plugin_entry')
       if (info.isDirectory()) {

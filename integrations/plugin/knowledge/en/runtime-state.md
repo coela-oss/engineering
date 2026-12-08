@@ -1,0 +1,3 @@
+# Runtime and state transitions
+
+Use typed not-configured, empty, corrupt and unavailable outcomes; presentation maps them without becoming state authority. Assign timeouts and cleanup to the owning stage; bound output, duration and concurrency. For repeatable writes freeze operation identity and exact inputs. After lost acknowledgement, reconcile against the authoritative result instead of retrying on changed input or blindly replaying external side effects. Test the response-loss boundary, retry, mismatch and process restart. Stage and verify a replacement before activating it; keep the last known good generation on failure.

@@ -1,0 +1,5 @@
+# Technology selection / 技術の選択
+
+Use [technology-index.json](technology-index.json) as the selection table. Evaluate each affected module separately. Paths in patterns are relative to its owning manifest. A dot-prefixed single suffix means a file extension, a bare stem means a file name, and a slash-prefix followed by double asterisk means a module-relative subtree. Apply requires only when the owning manifest and selected version evidence establish the tool or framework: Nuxt package and lock, Cargo workspace and toolchain source, or pnpm package-manager declaration and associated lock. Missing or conflicting required evidence is unresolved; do not substitute another module's config. Language-neutral logic only uses the shared workflow. Read only the matching `ja/<id>.md` or `en/<id>.md` for each selected ID. If a change affects both frontend and backend, repeat this for both; do not load the untouched side.
+
+目的別の共通知識（実装・移行、状態遷移）は技術の選択とは独立。新技術を追加するときは日英の参照と選択表の1行、正例と非該当の試験を加える。既存の実装手順や他のSkillに技術固有の手順を追記しない。
