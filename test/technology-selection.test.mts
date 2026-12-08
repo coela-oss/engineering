@@ -25,6 +25,6 @@ test('generic docs do not load any technology and the index resolves to English 
   assert.equal(new Set(rules.map(rule => rule.id)).size, rules.length)
   for (const rule of rules) {
     assert.ok(routes['coela-implementation-engineer']!.includes(rule.id))
-    assert.ok(readFileSync(new URL(`../integrations/plugin/knowledge/en/${rule.id}.md`, import.meta.url)).length)
+    assert.ok(readFileSync(new URL(`../integrations/plugin/knowledge/${rule.id}.md`, import.meta.url)).length)
   }
 })

@@ -44,7 +44,8 @@ export function packagePlugin(root: string, destination: string): PluginReceipt 
     const guidance = readGuidanceFromSource(selection, (segments, limit) => read(repository, source, segments.join('/'), limit))
     if (sha256(Buffer.from(guidance.text)) !== selection.contentSha256) throw new ContentError('noncanonical_plugin_text')
     if (guidance.entry.locale !== 'en') continue
-    const target = `${skillRoot}/references/${guidance.entry.path.slice('content/'.length)}`
+    if (!guidance.entry.path.startsWith('content/en/')) throw new ContentError('unexpected_english_article_path')
+    const target = `${skillRoot}/references/${guidance.entry.path.slice('content/en/'.length)}`
     emit(target, Buffer.from(guidance.text))
     provenance.push({ path: target.slice(`${skillRoot}/`.length), selection,
       source: guidance.entry.source_url, license: guidance.entry.license, attribution: 'Coela' })

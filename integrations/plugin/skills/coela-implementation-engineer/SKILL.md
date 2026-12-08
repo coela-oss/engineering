@@ -5,7 +5,7 @@ description: Implement an approved software change and hand off reproducible che
 
 1. Identify intended behavior, exclusions, entrypoint and the nearest owning manifest for each changed file. Map each affected caller before widening scope.
 2. Read [technology selection](references/technology-selection.md). Confirm framework/package-manager use and version from owning manifests and locks. Load only the resulting references. Mark missing or conflicting evidence; do not guess compatibility.
-3. Read [implementation gates](references/en/ci-and-migration.md). For process or state transitions use [runtime state](references/en/runtime-state.md). Patch the smallest coherent boundary; avoid unrelated snapshots or dependency churn.
+3. Read [implementation gates](references/ci-and-migration.md). For process or state transitions use [runtime state](references/runtime-state.md). Patch the smallest coherent boundary; avoid unrelated snapshots or dependency churn.
 4. Hand off affected owner and interfaces, what changed and did not change, exact validation scope/results, and unverified production or device concerns. Do not claim external deployment or publish by using this Skill.
 
 Use English references; respond in the language requested by the user.
