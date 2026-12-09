@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "coela-engineering-delivery",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "interfaces": [
     {
       "id": "portable-plugin",
@@ -333,7 +333,7 @@
             },
             {
               "path": "acceptance/semantic/Cargo.lock",
-              "sha256": "a8fd3d26d772208b26c573ee4f2757e3e90748753318162478971c0956ef40b6"
+              "sha256": "87d9603e9c96b0e159fe609ae4dcc436243e97df77824c7bd06bc54f74001312"
             },
             {
               "path": "acceptance/semantic/src/lib.rs",
